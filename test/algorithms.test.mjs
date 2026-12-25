@@ -120,3 +120,40 @@ describe("stable algorithms", () => {
     });
   }
 });
+
+test("Odd-even checks the second parity even when the first makes no swaps", () => {
+  const final = runAlgorithm("odd-even", [1, 3, 2, 4]).at(-1);
+  expect(final.arr.map((item) => item.value)).toEqual([1, 2, 3, 4]);
+  expect(final.swapCount).toBe(1);
+});
+
+test("Shell uses gaps 4, 2 and 1 on eight ordered values", () => {
+  const final = runAlgorithm("shell", [0, 1, 2, 3, 4, 5, 6, 7]).at(-1);
+  expect(final.compareCount).toBe(4 + 6 + 7);
+  expect(final.swapCount).toBe(0);
+});
+
+test("Binary insertion searches a reversed prefix logarithmically but moves by adjacent swaps", () => {
+  const final = runAlgorithm("binary-insertion", [8, 7, 6, 5, 4, 3, 2, 1]).at(-1);
+  expect(final.compareCount).toBe(17);
+  expect(final.swapCount).toBe(28);
+});
+
+test("Pancake reverses a descending array with a single full flip", () => {
+  const final = runAlgorithm("pancake", [5, 4, 3, 2, 1]).at(-1);
+  expect(final.swapCount).toBe(2);
+});
+
+test("Three-way quicksort skips recursion over equal keys", () => {
+  const final = runAlgorithm("three-way-quick", Array(12).fill(5)).at(-1);
+  expect(final.compareCount).toBe(24);
+  expect(final.swapCount).toBe(0);
+});
+
+test("Bitonic sorts every binary input of length seven without padding", () => {
+  for (let mask = 0; mask < 128; mask++) {
+    const values = Array.from({ length: 7 }, (_, i) => (mask >> i) & 1);
+    const final = runAlgorithm("bitonic", values).at(-1);
+    expect(final.arr.map((item) => item.value)).toEqual(values.sort());
+  }
+});
