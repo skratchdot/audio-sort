@@ -85,6 +85,7 @@ export function AlgorithmDialog({ adding, onClose }: { adding: boolean; onClose:
         <Button
           type="button"
           id={adding ? "save-algorithm-new" : "save-algorithm-edit"}
+          className="transition-colors"
           variant="default"
           disabled={status !== "ready" || (adding && !name.trim())}
           onClick={save}

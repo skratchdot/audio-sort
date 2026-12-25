@@ -172,3 +172,7 @@
     @apply overflow-auto whitespace-pre-wrap rounded-lg border bg-muted p-3 font-mono;
   }
 }
+
+.js-editor.ace-monokai .ace_gutter {
+  color: #b0b1ab;
+}

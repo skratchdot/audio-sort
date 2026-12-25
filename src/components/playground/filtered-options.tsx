@@ -42,7 +42,7 @@ export function FilteredOptions({
             className={selected === item.id ? "active" : ""}
           >
             {visible[index - 1]?.group !== item.group && (
-              <div className="px-3 py-2 text-xs text-muted-foreground">{item.group}</div>
+              <div className="px-3 py-2 text-xs text-foreground/80">{item.group}</div>
             )}
             <OptionButton
               type="button"

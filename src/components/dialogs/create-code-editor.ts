@@ -23,7 +23,7 @@ export function createCodeEditor(element: HTMLElement) {
         $worker?: { call(command: string, args: unknown[]): void };
       }
     ).$worker;
-    worker?.call("changeOptions", [{ esversion: 11, globals: { AS: false } }]);
+    worker?.call("setOptions", [{ globals: { AS: false } }]);
   });
   session.setMode("ace/mode/javascript");
   return editor;

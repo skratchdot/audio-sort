@@ -6,7 +6,7 @@ export function TextLink({ className, children, ...props }: ComponentProps<"a">)
   return (
     <a
       className={cn(
-        "text-sky-700 underline-offset-4 hover:text-sky-800 hover:underline focus-visible:rounded focus-visible:outline-2 focus-visible:outline-ring",
+        "text-sky-700 underline underline-offset-4 hover:text-sky-800 focus-visible:rounded focus-visible:outline-2 focus-visible:outline-ring",
         className,
       )}
       {...props}
