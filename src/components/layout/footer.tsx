@@ -8,7 +8,10 @@ export function Footer() {
     setYear(new Date().getFullYear());
   }, []);
   return (
-    <footer id="footer" className="shrink-0 border-t border-neutral-300 bg-neutral-100">
+    <footer
+      id="footer"
+      className="shrink-0 border-t border-neutral-300 bg-neutral-100 [&_a]:font-semibold"
+    >
       <div className="mx-auto flex min-h-16 w-[calc(100%-2rem)] max-w-7xl flex-wrap items-center justify-center gap-3 py-3 text-sm lg:justify-between">
         <div className="footer-built-with hidden lg:block">
           built with:{" "}
